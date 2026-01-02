@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>AVL Tree Visualizer</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script defer src="js/avl.js"></script>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="nav-title">DS Visualizer</div>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="lru.html">LRU Cache</a>
+        <a href="avl.html">AVL Tree</a>
+        <a href="sorting.html">Sorting</a>
+      </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="page-header">
+      <h1>AVL Tree Visualizer</h1>
+      <p>
+        Self-balancing Binary Search Tree with automatic rotations to maintain
+        height balance.
+      </p>
+    </section>
+    <p style="text-align:center; font-size:14px; color:#475569;">
+        Tree auto-balances using rotations (LL, RR, LR, RL) after every insertion or deletion.
+    </p>
+
+    <!-- Controls -->
+    <section class="controls">
+      <input type="number" id="avlValue" placeholder="Enter value" />
+      <button class="btn" onclick="insertValue()">INSERT</button>
+      <button class="btn" onclick="searchValue()">SEARCH</button>
+      <button class="btn danger" onclick="deleteValue()">DELETE</button>
+      <button class="btn danger" onclick="resetTree()">RESET</button>
+    </section>
+
+    <!-- Tree Display -->
+    <section class="tree-section">
+      <svg id="svgLines"></svg>
+      <div id="treeContainer" class="tree-container"></div>
+    </section>
+
+    <section class="traversal-section">
+      <h2>Tree Traversals</h2>
+      <h1 style="color: red">TEST TRAVERSAL</h1>
+      <div class="traversal-buttons">
+        <button class="btn" onclick="showInOrder()">InOrder</button>
+        <button class="btn" onclick="showPreOrder()">PreOrder</button>
+        <button class="btn" onclick="showPostOrder()">PostOrder</button>
+      </div>
+
+      <div id="traversalOutput" class="traversal-output"></div>
+    </section>
+
+    <section class="legend-section">
+        <h2>Legend</h2>
+        <div class="legend-items">
+            <div class="legend-item">
+            <span class="legend-box normal"></span> Normal Node
+            </div>
+            <div class="legend-item">
+            <span class="legend-box highlight"></span> Search Path
+            </div>
+            <div class="legend-item">
+            <span class="legend-box found"></span> Found Node
+            </div>
+        </div>
+    </section>
+
+    <!-- Logs -->
+    <div class="log-box" id="avlLog"></div>
+  </body>
+</html>

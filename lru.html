@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>LRU Cache Visualizer</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script defer src="js/lru.js"></script>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="nav-title">DS Visualizer</div>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="lru.html">LRU Cache</a>
+        <!-- <a href="avl.html">AVL Tree</a> -->
+        <a href="sorting.html">Sorting</a>
+      </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+      <h1>LRU Cache Visualizer</h1>
+      <p>
+        Least Recently Used (LRU) Cache implemented using HashMap and Doubly
+        Linked List with O(1) operations.
+      </p>
+    </section>
+
+    <!-- Controls -->
+    <section class="controls">
+      <input
+        type="number"
+        id="capacityInput"
+        placeholder="Capacity"
+        value="3"
+      />
+      <button class="btn" onclick="setCapacity()">SET</button>
+
+      <input type="number" id="keyInput" placeholder="Key" />
+      <input type="number" id="valueInput" placeholder="Value" />
+
+      <button class="btn" onclick="handlePut()">PUT</button>
+      <button class="btn" onclick="handleGet()">GET</button>
+      <button class="btn danger" onclick="resetCache()">RESET</button>
+    </section>
+
+    <div class="log-box" id="logBox"></div>
+
+    <!-- Cache Visualization -->
+    <section class="cache-section">
+      <h2>Cache State (MRU ➜ LRU)</h2>
+      <div id="cacheContainer" class="cache-container"></div>
+    </section>
+  </body>
+</html>
